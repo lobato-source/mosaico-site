@@ -1,14 +1,15 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+  <meta name="mosaico-partes" content="26">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#07344b">
   <meta name="description" content="Conheça o Mosaico, uma plataforma de código aberto para organizar aulas, acompanhar turmas e apoiar o trabalho das escolas.">
   <title>Mosaico · Plataforma para escolas e professores</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./site.js" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=070">
+  <script src="./site.js?v=070" defer></script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -18,7 +19,7 @@
     <button class="menu-toggle" id="menu" aria-controls="navegacao" aria-expanded="false" type="button" hidden><span aria-hidden="true">☰</span> Menu</button>
     <nav aria-label="Navegação principal" id="navegacao">
       <a href="#recursos">Recursos</a>
-      <a href="#piloto">Como funciona o piloto</a>
+      <a href="#baixar">Instalação e celular</a>
       <a href="#projeto">O projeto</a>
       <a class="button secondary small" href="https://apoia.se/plataformamosaico">Apoiar no APOIA.se</a>
     </nav>
@@ -30,7 +31,9 @@
       <div class="hero-copy">
         <h1 id="apresentacao">Da aula ao conselho de classe.</h1>
         <p class="lead">No Mosaico, professores e equipes escolares podem planejar aulas, acompanhar as turmas e levar seus registros para o conselho de classe.</p>
-        <div class="actions"><a class="button primary" href="#recursos">Conhecer os recursos</a><a class="text-link" href="#piloto">Acesso ao piloto</a></div>
+        <div class="actions"><a class="button primary baixar-local" href="#baixar">Baixar para Windows</a><a class="text-link" href="#baixar">Como instalar</a></div>
+        <p class="release-note">Versão 0.7.0 · Windows 64 bits · ZIP de 38,4 MB</p>
+        <a class="mobile-entry" href="./caderno.html">Abrir o caderno no celular <span aria-hidden="true">↗</span></a>
       </div>
       <figure class="hero-visual demonstracao" aria-label="Exemplo ilustrativo de uma aula no Mosaico">
         <div class="mosaic-decoration" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -56,14 +59,28 @@
       <div class="recursos-grid">
         <article><h3>Organizar uma turma</h3><p>Importe a lista de estudantes, confira os nomes e as matrículas e edite um cadastro quando houver uma correção.</p></article>
         <article><h3>Preparar uma aula</h3><p>Monte o planejamento, vincule um mapa mental e compartilhe o desenho com a identificação da turma, do componente curricular e da aula.</p></article>
-        <article><h3>Acompanhar o ano</h3><p>Consulte o calendário letivo, registre observações individuais no conselho de classe e prepare planos de estudos para as dependências.</p></article>
+        <article><h3>Acompanhar a turma</h3><p>Defina as avaliações da turma, acompanhe a frequência e emita relatórios com as intercorrências e a sua assinatura.</p></article>
       </div>
     </div>
   </section>
-  <section class="pilot-section" id="piloto" aria-labelledby="tit-piloto">
-    <div class="container piloto-grid">
-      <div><h2 id="tit-piloto">Quem pode usar o piloto?</h2><p>Esta etapa reúne Rodolfo e duas professoras convidadas. Cada participante usa o Mosaico em seu próprio computador com Windows de 64 bits. Os registros ficam na instalação em que foram lançados.</p></div>
-      <div class="convite"><h3>Já recebeu um convite?</h3><p>Entre no portal com a conta convidada para obter o instalador e as instruções de atualização.</p><a class="button primary" href="https://mosaico-educacao.lobato2025.chatgpt.site/#baixar">Entrar no portal do piloto</a></div>
+  <section class="download-section" id="baixar" aria-labelledby="tit-baixar">
+    <div class="container download-grid">
+      <div>
+        <h2 id="tit-baixar">Instale no computador</h2>
+        <p>O Mosaico é gratuito e dispensa convite. Os registros ficam na sua instalação.</p>
+        <ol><li>Baixe o ZIP para Windows de 64 bits.</li><li>Clique com o botão direito e escolha <strong>Extrair tudo</strong>.</li><li>Abra a pasta <strong>Mosaico</strong> e execute <strong>INSTALAR_MOSAICO.cmd</strong>.</li></ol>
+        <p>Já usa o programa? <a href="./guia.html#atualizar">Faça uma cópia dos dados antes de atualizar.</a></p>
+        <div class="actions"><a class="button primary baixar-local" href="#baixar">Baixar para Windows</a><a class="text-link" href="./guia.html">Guia de uso</a></div>
+        <noscript>Ative o JavaScript para baixar e conferir o ZIP nesta página.</noscript><div class="checks"><a download href="./downloads/Continuidade_Mosaico_0.7.0.md">Histórico da versão</a> · <a href="./downloads/SHA256.txt">Conferir SHA-256</a></div>
+      </div>
+      <div class="mobile-card">
+        <svg width="55" height="55" viewBox="0 0 56 56" aria-hidden="true" fill="none"><rect width="56" height="56" rx="15" fill="#e7f3f1"/><rect x="17" y="9" width="22" height="38" rx="4" stroke="#095d63" stroke-width="2.5"/><path d="M24 14h8m-6 28h4" stroke="#095d63" stroke-width="2.5" stroke-linecap="round"/><path d="m22 27 4 4 8-9" stroke="#087d86" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Leve a turma no celular</h3>
+        <p>Faça a chamada, registre intercorrências e lance notas em aula. Depois, confira e importe os registros no computador.</p>
+        <p>Antes de sair, abra <strong>Turmas → Caderno no celular</strong> no computador e gere o arquivo protegido da aula.</p>
+        <div class="actions"><a class="button secondary" href="./caderno.html">Abrir caderno</a><a class="text-link" download="Caderno_Mosaico_0.7.0.html" href="./caderno.html">Baixar para uso offline</a></div>
+        <a href="./guia.html#celular">Ver o passo a passo do celular</a>
+      </div>
     </div>
   </section>
   <section class="section community-section" id="projeto" aria-labelledby="tit-projeto">
