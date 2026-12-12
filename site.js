@@ -31,16 +31,16 @@ if (menu && navegacao) {
 (() => {
   const status = document.getElementById('file-status');
   if (!status) return;
-  const links = [...document.querySelectorAll('.baixar-local, [data-zip]')];
+  const links = [...document.querySelectorAll('.baixar-local, [data-zip], [data-doc]')];
   const folder = './downloads/0.7.0/';
   const chunk = 1500000;
-  const indexHash = 'c0e7a953e1d57e38be5910b1b05ded0399279de73876054ab55d2cee8e6f2eac';
+  const indexHash = 'ef98511951b9c25217ab04f7dc250cab2ac8567cbe5b21e478d76c74d994ed77';
   const decode = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-  const typeOf = a => a.dataset.zip || 'windows';
+  const typeOf = a => a.dataset.zip || a.dataset.doc || 'windows';
   const notes = new Map();
   let active = false;
   for (const a of links) {
-    if (a.classList.contains('baixar-local')) {
+    if (a.classList.contains('baixar-local') || (a.dataset.doc && !a.closest('#arquivos'))) {
       const note = document.createElement('p');
       note.className = 'download-message';
       note.setAttribute('role','status');
@@ -91,14 +91,14 @@ if (menu && navegacao) {
     const jobs = await Promise.allSettled(Array.from({length:Math.min(4,parts.length)},worker));
     const failure = jobs.find(job => job.status === 'rejected');
     if (failure) throw failure.reason;
-    const blob = new Blob(parts, {type:'application/zip'});
+    const blob = new Blob(parts, {type:file.split ? 'application/zip' : 'application/octet-stream'});
     parts.length = 0;
     await verify(blob, file);
     return blob;
   }
   async function assemble(key, label) {
     if (!window.crypto?.subtle) throw Error('Abra a página oficial pelo Chrome, Edge, Firefox ou Safari atualizado, em HTTPS.');
-    const raw = await get(folder + 'pacote.json');
+    const raw = await get(folder + 'pacote-v2.json');
     if (await digest(raw) !== indexHash) throw Error('Atualize a página para carregar a lista desta versão.');
     const {files, bundle} = JSON.parse(new TextDecoder().decode(raw));
     const all = key === 'todos';
@@ -126,7 +126,7 @@ if (menu && navegacao) {
   }
   async function download(event) {
     const source = event.currentTarget;
-    if (source.download) return; // Um segundo toque também funciona em navegadores que bloqueiam o início automático.
+    if (source.href.startsWith('blob:')) return; // Um segundo toque também funciona em navegadores que bloqueiam o início automático.
     event.preventDefault();
     const where = notes.get(source) || status;
     if (active) {
@@ -135,17 +135,19 @@ if (menu && navegacao) {
     }
     active = true;
     const key = typeOf(source);
+    const item = source.dataset.doc ? 'arquivo' : 'ZIP';
     const group = links.filter(a => typeOf(a) === key);
     const label = text => group.forEach(a => {a.textContent = text;});
     group.forEach(a => a.setAttribute('aria-busy','true'));
     where.removeAttribute('data-error');
     label('Preparando…');
-    where.textContent = 'Mantenha esta página aberta enquanto o ZIP é baixado e conferido.';
+    where.textContent = 'Mantenha esta página aberta enquanto o ' + item + ' é baixado e conferido.';
     try {
       const {url,name} = await assemble(key, label);
       group.forEach(a => {a.href=url; a.download=name;});
-      label('Salvar ZIP novamente');
-      where.textContent = 'ZIP conferido. Veja a pasta Downloads. Se o arquivo não aparecer, toque em “Salvar ZIP novamente”.';
+      const again = source.dataset.doc ? 'Salvar novamente' : 'Salvar ZIP novamente';
+      label(again);
+      where.textContent = (source.dataset.doc ? 'Arquivo' : 'ZIP') + ' conferido. Veja a pasta Downloads. Se o arquivo não aparecer, toque em “' + again + '”.';
       const save = document.createElement('a');
       save.href = url;
       save.download = name;

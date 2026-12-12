@@ -1,0 +1,58 @@
+{
+  "files": {
+    "windows": {
+      "bytes": 38404466,
+      "sha256": "8615fad32b52e2a4826eebf312eb021d639c082c1179dca5c49c12f6eb496733",
+      "name": "Mosaico_Local_0.7.0_Windows_x64.zip",
+      "url": "mosaico",
+      "split": true,
+      "header": "UEsDBBQAAAAAAABIjF31apo+cgFKAnIBSgIjAAAATW9zYWljb19Mb2NhbF8wLjcuMF9XaW5kb3dzX3g2NC56aXA="
+    },
+    "site": {
+      "bytes": 40526383,
+      "sha256": "cbbfdef34a12d0fab436e3635603a62ff82cf7dbdd89c99c9668c64f61db3c6f",
+      "name": "Mosaico_Site_Publico_0.7.0.zip",
+      "url": "site",
+      "split": true,
+      "header": "UEsDBBQAAAAAAABIjF1MEJz5L2JqAi9iagIeAAAATW9zYWljb19TaXRlX1B1YmxpY29fMC43LjAuemlw"
+    },
+    "caderno": {
+      "bytes": 34587,
+      "sha256": "2509dcfd77b72f7b8c67b42a8bd99e580599acc15d5bd0f4043574a86e8dccab",
+      "name": "Caderno_Mosaico_0.7.0.html",
+      "url": "downloads/0.7.0/caderno.bin",
+      "split": false,
+      "header": "UEsDBBQAAAAAAABIjF0JLHmnG4cAABuHAAAaAAAAQ2FkZXJub19Nb3NhaWNvXzAuNy4wLmh0bWw="
+    },
+    "guia": {
+      "bytes": 719548,
+      "sha256": "5670b50c21b4adc9d409b8d61ce34a7ded4ed722c3f7561bd774834fe3933daf",
+      "name": "Guia_Mosaico_Local_0.7.0.html",
+      "url": "downloads/0.7.0/guia.bin",
+      "split": false,
+      "header": "UEsDBBQAAAAAAABIjF3JjtfBvPoKALz6CgAdAAAAR3VpYV9Nb3NhaWNvX0xvY2FsXzAuNy4wLmh0bWw="
+    },
+    "publicacao": {
+      "bytes": 3886,
+      "sha256": "d536a762d806652c446d65a02d2671de26e5980967a16aff79337dd047707eb3",
+      "name": "Guia_Publicacao_Mosaico_0.7.0.md",
+      "url": "downloads/Guia_Publicacao_Mosaico_0.7.0.md",
+      "split": false,
+      "header": "UEsDBBQAAAAAAABIjF1/7tTOLg8AAC4PAAAgAAAAR3VpYV9QdWJsaWNhY2FvX01vc2FpY29fMC43LjAubWQ="
+    },
+    "continuidade": {
+      "bytes": 8230,
+      "sha256": "1e0c0ef451296d4ecfdb8107cd1e4e768d5b7d740072c6f5f3841a038adab48c",
+      "name": "Continuidade_Mosaico_0.7.0.md",
+      "url": "downloads/Continuidade_Mosaico_0.7.0.md",
+      "split": false,
+      "header": "UEsDBBQAAAAAAABIjF0pPpHnJiAAACYgAAAdAAAAQ29udGludWlkYWRlX01vc2FpY29fMC43LjAubWQ="
+    }
+  },
+  "bundle": {
+    "name": "Mosaico_0.7.0_6_arquivos.zip",
+    "bytes": 79697940,
+    "sha256": "7e8b4746963972c8b32c433388fffc69cc3d229f0405309f2d5ff649b5140389",
+    "directory": "UEsBAhQDFAAAAAAAAEiMXfVqmj5yAUoCcgFKAiMAAAAAAAAAAAAAAKSBAAAAAE1vc2FpY29fTG9jYWxfMC43LjBfV2luZG93c194NjQuemlwUEsBAhQDFAAAAAAAAEiMXUwQnPkvYmoCL2JqAh4AAAAAAAAAAAAAAKSBswFKAk1vc2FpY29fU2l0ZV9QdWJsaWNvXzAuNy4wLnppcFBLAQIUAxQAAAAAAABIjF0JLHmnG4cAABuHAAAaAAAAAAAAAAAAAACkgR5ktARDYWRlcm5vX01vc2FpY29fMC43LjAuaHRtbFBLAQIUAxQAAAAAAABIjF3JjtfBvPoKALz6CgAdAAAAAAAAAAAAAACkgXHrtARHdWlhX01vc2FpY29fTG9jYWxfMC43LjAuaHRtbFBLAQIUAxQAAAAAAABIjF1/7tTOLg8AAC4PAAAgAAAAAAAAAAAAAACkgWjmvwRHdWlhX1B1YmxpY2FjYW9fTW9zYWljb18wLjcuMC5tZFBLAQIUAxQAAAAAAABIjF0pPpHnJiAAACYgAAAdAAAAAAAAAAAAAACkgdT1vwRDb250aW51aWRhZGVfTW9zYWljb18wLjcuMC5tZFBLBQYAAAAABgAGAMkBAAA1FsAEAAA="
+  }
+}

@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#124e52">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Caderno de aula · Mosaico</title>
+<style>
+:root{color-scheme:light;--ink:#173e46;--paper:#f5f8f5;--card:#fff;--teal:#11636a;--dark:#124e52;--soft:#e4f1ea;--line:#ceded7;--mute:#4c6668;--warn:#804421;--alert:#7e332b;--amber:#f0b15e;--shadow:0 6px 22px rgba(25,62,52,.065);font:16px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}button,select,input,textarea{font:inherit}button,.button,select,input,textarea{border-radius:.65rem}button,.button{min-height:44px;font-weight:650;cursor:pointer;padding:.57rem .88rem;color:var(--ink);background:white;border:1px solid var(--line);line-height:1.3;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:.42rem}button.primary,.button.primary{background:var(--teal);color:#fff;border-color:var(--teal)}button:disabled,.button[aria-disabled=true]{opacity:.53;cursor:not-allowed}button.quiet{background:transparent;color:var(--teal)}button.danger{color:var(--alert)}button:not(:disabled):hover,.button:hover{filter:brightness(.96)}:focus-visible{outline:3px solid #ae5c15;outline-offset:2px}
+header{background:var(--dark);color:#fff;border-bottom:4px solid #91bcaa}.top{max-width:61rem;margin:auto;padding:.88rem clamp(12px,3vw,32px);display:flex;align-items:center;gap:.72rem;justify-content:space-between}.top .brand{display:flex;align-items:center;gap:.58rem;font-weight:730;font-size:1.13rem;letter-spacing:.02em}.mark{width:29px;height:29px;display:grid;grid-template-columns:1fr 1fr;gap:3px;transform:rotate(-5deg)}.mark i{display:block;border-radius:3px;background:#a8d7c2}.mark i:nth-child(2){background:#f0b66d;border-radius:6px}.mark i:nth-child(3){background:#e8988a}.mark i:nth-child(4){background:#e1e7cc}.top small{font-size:.84rem;color:#d0e5dd}
+main{max-width:61rem;margin:auto;padding:clamp(13px,3vw,32px);min-height:75vh}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.85rem,4.8vw,3rem);line-height:1.1;letter-spacing:-.043em}h2{font-size:clamp(1.15rem,2.3vw,1.48rem);letter-spacing:-.025em}h3{font-size:1.04rem}.intro{margin:0 0 1.35rem}.intro p{margin:.45rem 0;color:var(--mute)}.card{background:white;border:1px solid var(--line);border-radius:1rem;padding:clamp(13px,2.1vw,22px);box-shadow:var(--shadow)}.card+.card{margin-top:1rem}.card p{margin:.42rem 0}.welcome{max-width:44rem;border-top:4px solid #e4aa64}.welcome button,.welcome .button{margin-top:.5rem}.tools,.buttons,.sectionhead,.rowhead,nav,.context{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}.sectionhead,.rowhead{justify-content:space-between}.tools{margin:.6rem 0}.context{margin:0 0 1rem;color:var(--mute);font-size:.94rem}.context strong{color:var(--ink)}.context span{overflow-wrap:anywhere}nav{overflow:auto;flex-wrap:nowrap;gap:0;background:#e4efe8;padding:4px;border-radius:.75rem;margin:.8rem 0}nav button{flex:1;white-space:nowrap;font-size:.94rem;color:var(--dark);border:0;background:transparent;padding:.52rem .36rem}nav button[aria-pressed=true]{background:white;box-shadow:0 1px 4px rgba(20,70,60,.13);font-weight:760}
+label.field{display:flex;flex-direction:column;gap:.3rem;font-weight:650;margin:.6rem 0;min-width:0}label.field select,label.field input,label.field textarea{font-weight:400}select,input[type=text],input[type=date],input[type=search],input[type=number],textarea{display:block;width:100%;min-height:44px;border:1px solid #a7bfb8;color:var(--ink);background:#fff;padding:.48rem .62rem;box-sizing:border-box}textarea{min-height:4rem;resize:vertical}.selectors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:0 .8rem}.rows{display:grid;gap:.58rem;margin:.88rem 0}.person{border:1px solid var(--line);background:#fff;border-radius:.72rem;padding:.72rem .82rem;min-width:0}.person h3,.person p{overflow-wrap:anywhere}.person small,.hint,.meta{color:var(--mute)}.hint,.meta{font-size:.9rem;font-weight:400}.meta{margin-top:.19rem}.status{color:var(--teal);font-weight:600}.cancelled{color:var(--alert);font-weight:600}.rowtools{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-top:.55rem}.empty{padding:1rem 0;color:var(--mute)}.checks{display:flex;align-items:flex-start;gap:.55rem;padding:.4rem 0;color:var(--mute);min-height:44px}.checks input{width:1.16rem;height:1.16rem;flex:none;margin-top:.14rem;accent-color:var(--teal)}.fileInput{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}.fileInput:focus-visible+.button{outline:3px solid #ae5c15;outline-offset:2px}.notice{padding:.6rem .75rem;border-radius:.58rem;border:1px solid var(--line);background:#ecf6ee;margin:.6rem 0}.notice[data-error=true]{background:#fff0e7;border-color:#e2b19a;color:var(--alert)}.notice:empty{display:none}.separate{margin-top:1.1rem;border-top:1px solid var(--line);padding-top:1rem}.review{margin:.6rem 0;padding-left:1.1rem}.review li+li{margin-top:.35rem}.danger-text{color:var(--alert)}dialog{color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:1rem;margin:auto;padding:1.1rem;box-shadow:0 14px 75px rgba(20,52,48,.25);width:min(30rem,calc(100% - 1.2rem));max-height:90dvh;overflow:auto}dialog:not([open]){display:none}dialog::backdrop{background:rgba(17,43,43,.48)}dialog .buttons{margin:.9rem 0 0;justify-content:flex-end}.muted{color:var(--mute)}[hidden]{display:none!important}.visually-hidden{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}footer{max-width:61rem;margin:auto;padding:1rem clamp(13px,3vw,32px);font-size:.85rem;color:var(--mute);border-top:1px solid var(--line)}
+@media(max-width:500px){main{padding:14px 11px}.top{padding:10px 12px}.card{padding:12px}.person{padding:.58rem .65rem}.rowtools button{flex-grow:1}.tools{align-items:stretch}.intro{margin-bottom:1rem}nav button{font-size:.87rem}.context{gap:.25rem .6rem}.buttons button{flex-grow:1}.sectionhead{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header><div class="top"><span class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Mosaico</span><small>Uso offline · Docência</small></div></header>
+<main>
+<div class="intro"><h1>Caderno de aula</h1><p id="subtitle">Faça a chamada, registre intercorrências e lance notas pelo celular.</p></div>
+<p id="message" class="notice" role="status" aria-live="polite"></p>
+<section class="card welcome" id="welcome">
+<h2>Levar uma turma para a aula</h2>
+<p>No Mosaico do computador, abra Caderno no celular. Transfira o arquivo e digite o código exibido no computador.</p>
+<label class="field">Código da aula<input type="text" id="key" placeholder="0000-0000-0000-0000-0000" maxlength="36" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+<button id="resume" type="button" hidden>Retomar rascunho protegido</button>
+<input type="file" accept=".json,application/json" id="kit" class="fileInput"><label for="kit" class="button primary">Abrir pacote da turma</label>
+<p class="hint">Os registros ficam neste aparelho. Ao terminar, exporte o retorno e importe-o no Mosaico do computador.</p>
+</section>
+<section id="work" hidden aria-label="Turma do caderno">
+<div class="context" id="context"></div>
+<div class="card">
+<div class="selectors" id="filters"></div>
+<nav aria-label="Atividades do caderno" id="tabs"><button type="button" data-view="attendance">Chamada</button><button type="button" data-view="incidents">Intercorrências</button><button type="button" data-view="grades">Notas</button><button type="button" data-view="return">Retorno</button></nav>
+<section id="content" aria-labelledby="view-title"></section>
+</div>
+<div class="card">
+<label class="checks"><input type="checkbox" id="persist"><span>Guardar o rascunho neste navegador e continuar depois.</span></label>
+<p class="hint" id="draft-info"></p>
+<div class="tools"><button type="button" id="erase" class="danger">Fechar e limpar caderno</button></div>
+</div>
+</section>
+<noscript>Ative o JavaScript no navegador para abrir o caderno de aula.</noscript>
+</main>
+<footer>Plataforma Mosaico · AlcateIA</footer>
+<dialog id="editor" aria-labelledby="editor-title"><form id="edit-form"><h2 id="editor-title"></h2><div id="editor-fields"></div><p id="editor-error" class="danger-text" role="alert"></p><div class="buttons"><button type="button" id="close-dialog">Voltar</button><button class="primary" type="submit" id="save-dialog">Salvar</button></div></form></dialog>
+<script id="mosaico-package" type="application/json"></script>
+<script>
+'use strict';
+(() => {
+  const $ = id => document.getElementById(id);
+  const memoryKey = 'mosaico-caderno-seguro-v1';
+  let secret=null, pending=0, saved='', cache=null;
+  const ascii=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  function encode(bytes){
+    let s=''; for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.subarray(i,i+8192));
+    return btoa(s);
+  }
+  async function unlock(packet,draft=false){
+    assert(window.crypto?.subtle,'Abra o caderno no navegador pelo endereço HTTPS do Mosaico ou como arquivo local compatível.');
+    assert(packet?.format===(draft?'mosaico-rascunho':'mosaico-seguro')&&packet.version===1,'Escolha o pacote protegido da aula.');
+    const code=$('key').value.toUpperCase().replace(/[- ]/g,'');
+    assert(/^[0-9A-F]{20}$/.test(code),'Digite os cinco blocos do código da aula e abra o arquivo novamente.');
+    const raw=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code));
+    secret=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
+    let content;
+    try {
+      const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:ascii(packet.iv)},secret,ascii(packet.data));
+      content=JSON.parse(new TextDecoder().decode(bytes));
+    }catch{throw new Error('Código incorreto ou pacote alterado. Confira o código e selecione o arquivo novamente.');}
+    assert(packet.packageId===(draft?content.kit?.packageId:content.packageId),'Pacote incompatível.');
+    if(draft)openKit(content.kit,content.operations,true,!!content.exported);
+    else openKit(content);
+    $('key').value='';cache=null;
+  }
+  async function seal(value,format){
+    const iv=crypto.getRandomValues(new Uint8Array(12)),packageId=kit.packageId;
+    const bytes=await crypto.subtle.encrypt({name:'AES-GCM',iv},secret,new TextEncoder().encode(JSON.stringify(value)));
+    return {format,version:1,packageId,iv:encode(iv),data:encode(new Uint8Array(bytes))};
+  }
+  const captions = {attendance:'Chamada', incident:'Intercorrência', grade:'Notas', cancel:'Cancelamento'};
+  const frequencies = {P:'Presente', F:'Falta', JP:'Justificativa pendente', JV:'Justificativa validada'};
+  let kit = null, changes = new Map(), view = 'attendance', search = '', assessment = 0, saveEditor = null;
+  let exported = false, lastTrigger = null;
+  const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
+  const add = (parent, ...children) => { children.filter(x=>x!==null && x!==undefined).forEach(x=>parent.append(x)); return parent; };
+  function el(tag, text, cls) {
+    const node = document.createElement(tag);
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    if (cls) node.className = cls;
+    return node;
+  }
+  function button(text, run, cls) {
+    const b=el('button',text,cls); b.type='button'; b.addEventListener('click',run); return b;
+  }
+  function input(type, value='', max) {
+    const n=el('input'); n.type=type; n.value=value ?? '';
+    if (max) n.maxLength=max;
+    return n;
+  }
+  function select(options, value) {
+    const n=el('select');
+    for (const [key, label] of options) { const o=el('option',label); o.value=key; n.append(o); }
+    n.value=value; return n;
+  }
+  function area(value, max) {const n=el('textarea'); n.value=value||''; n.maxLength=max; return n;}
+  function field(label, ctl) {return add(el('label',null,'field'),el('span',label),ctl);}
+  function say(text='',error=false) {const n=$('message'); n.textContent=text; n.dataset.error=String(error);}
+  function prettyDate(s) {return /^\d{4}-\d{2}-\d{2}$/.test(s||'') ? s.split('-').reverse().join('/') : 'sem data';}
+  function uid() {
+    if (window.crypto?.randomUUID) return window.crypto.randomUUID();
+    const a=new Uint8Array(16); window.crypto.getRandomValues(a);
+    a[6]=(a[6]&15)|64; a[8]=(a[8]&63)|128;
+    const h=Array.from(a,v=>v.toString(16).padStart(2,'0')).join('');
+    return [h.slice(0,8),h.slice(8,12),h.slice(12,16),h.slice(16,20),h.slice(20)].join('-');
+  }
+  function assert(ok, msg) { if (!ok) throw new Error(msg); }
+  function validPackage(p) {
+    assert(p && p.format==='mosaico-caderno' && p.version===1 && typeof p.packageId==='string' && p.packageId,'Selecione um pacote de turma exportado pelo computador.');
+    assert(p.school?.name && p.class?.name && p.lesson?.id && p.teacher && Array.isArray(p.students),'O pacote está incompleto. Exporte uma nova cópia no computador.');
+    for (const name of ['assessments','grades','attendance','incidents','incidentKinds']) assert(Array.isArray(p[name]),'O pacote não contém todos os registros da aula.');
+    const ids=new Set();
+    for (const s of p.students) {assert(typeof s?.id==='string' && s.id && typeof s.name==='string' && !ids.has(s.id),'Cadastro inválido no pacote.'); ids.add(s.id);}
+    assert(p.assessments.every(a=>a && Number.isFinite(Number(a.max)) && Number(a.max)>0),'A pontuação de uma avaliação está incompleta.');
+    return p;
+  }
+  function key(kind, token) {return kind+'|'+token;}
+  function keyOf(op) {return key(op.kind,op.kind==='incident'?op.entryId:op.studentId);}
+  function current(kind,id) { return changes.get(key(kind,id)); }
+  function active(s) {return s.status==='ativo' && !current('cancel',s.id);}
+  function activeLabel(s) {
+    if (current('cancel',s.id)) return 'Cancelamento no retorno';
+    return s.status==='ativo'?'':s.status==='cancelado'?'Cancelado':(s.status||'Inativo');
+  }
+  function normalizedItems(studentId) {
+    const source=kit.grades.find(g=>g.studentId===studentId)?.items||[];
+    return kit.assessments.map((_,i)=>({score:source[i]?.score??null,noa:source[i]?.noa??null,dateOverride:source[i]?.dateOverride||''}));
+  }
+  function attendanceFor(id) {
+    const a=current('attendance',id)||kit.attendance.find(x=>x.studentId===id);
+    return a ? {statuses:a.statuses.slice(),justification:a.justification||''} : null;
+  }
+  function incidentBody(x) {
+    return {kind:'incident',studentId:x.studentId,entryId:x.entryId||x.id,category:x.category||x.kind,description:x.description||'',action:x.action||'',justification:x.justification||''};
+  }
+  function original(op) {
+    if(op.kind==='attendance') {
+      const a=kit.attendance.find(x=>x.studentId===op.studentId);
+      return a ? {kind:'attendance',studentId:op.studentId,statuses:a.statuses,justification:a.justification||''} : null;
+    }
+    if(op.kind==='grade') return {kind:'grade',studentId:op.studentId,items:normalizedItems(op.studentId)};
+    if(op.kind==='incident') {const x=kit.incidents.find(i=>i.id===op.entryId);return x ? incidentBody(x) : null;}
+    return null;
+  }
+  function put(op) {
+    const k=keyOf(op);
+    if(same(op,original(op))) { changes.delete(k); return; }
+    const prev=changes.get(k);
+    if (prev) {const {id,...body}=prev; if(same(body,op)) return;}
+    changes.set(k,{id:uid(),...op});
+  }
+  async function saveDraft() {
+    if (!$('persist').checked) return;
+    try {
+      const tick=++pending,draft={kit,operations:Array.from(changes.values()),exported};
+      const protectedDraft=await seal(draft,'mosaico-rascunho');
+      if(pending!==tick||!kit||!$('persist').checked)return;
+      localStorage.setItem(memoryKey,JSON.stringify(protectedDraft));saved=JSON.stringify(draft);
+      $('draft-info').textContent='Rascunho guardado neste navegador. Feche e limpe o caderno depois da importação no computador.';
+    } catch { $('draft-info').textContent='O navegador não conseguiu guardar o rascunho. Exporte o retorno antes de fechar.'; }
+  }
+  function removeDraft() { ++pending;saved="";
+    try {localStorage.removeItem(memoryKey);return true;} catch {return false;}
+  }
+  function finish(message) { saveDraft(); render(); say(message); }
+  function openEditor(title, controls, handler, submit='Salvar') {
+    lastTrigger=document.activeElement; $('editor-title').textContent=title; $('editor-error').textContent='';
+    $('editor-fields').replaceChildren(...controls); $('save-dialog').textContent=submit; saveEditor=handler;
+    const d=$('editor');
+    if (d.showModal) d.showModal(); else d.setAttribute('open','');
+    const first=d.querySelector('select,input:not([type=hidden]),textarea')||$('close-dialog');first.focus();
+  }
+  function closeEditor() {
+    const d=$('editor');
+    if (d.close) d.close(); else d.removeAttribute('open');
+    saveEditor=null;
+    if (lastTrigger?.isConnected) lastTrigger.focus();
+    else if(kit) $('tabs').querySelector('[aria-pressed=true]')?.focus();
+  }
+  $('close-dialog').addEventListener('click',closeEditor);
+  $('editor').addEventListener('cancel',()=>{saveEditor=null;});
+  $('edit-form').addEventListener('submit',e=>{
+    e.preventDefault();
+    try { if(saveEditor) saveEditor(); closeEditor(); }
+    catch(err) { $('editor-error').textContent=err.message||'Confira os campos.'; }
+  });
+  function cancelledAction(s) {
+    if(exported || !active(s)) return null;
+    const b=button('Cancelar estudante',()=>{
+      const confirm=input('checkbox');
+      openEditor(s.name,[el('p','Ao importar o retorno, o cadastro deste estudante ficará cancelado em toda a plataforma. O histórico já gravado será preservado.'),add(el('label',null,'checks'),confirm,el('span','Confirmo o cancelamento deste estudante.'))],()=>{
+        assert(confirm.checked,'Marque a confirmação para cancelar.');
+        for(const [k,o] of changes) if(o.studentId===s.id) changes.delete(k);
+        put({kind:'cancel',studentId:s.id});
+        finish('Cancelamento incluído. Você pode desfazê-lo na aba Retorno antes de exportar.');
+      },'Confirmar cancelamento');
+      if(Array.from(changes.values()).some(o=>o.studentId===s.id)) $('editor-fields').prepend(el('p','Os lançamentos ainda não exportados deste estudante serão retirados do retorno.','danger-text'));
+    },'quiet danger'); return b;
+  }
+  function matches(s) {
+    const fold=q=>String(q).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');
+    return fold(s.name).includes(fold(search));
+  }
+  function card(s,summary,action) {
+    const article=el('article',null,'person');
+    const head=add(el('div',null,'rowhead'),el('h3',s.name));
+    if(!active(s)) head.append(el('span',activeLabel(s),'cancelled'));
+    article.append(head);
+    if(summary)article.append(el('p',summary,'meta'));
+    const actions=el('div',null,'rowtools');
+    if(active(s) && !exported) add(actions, action, cancelledAction(s));
+    if(actions.children.length)article.append(actions);
+    return article;
+  }
+  function title(root,txt,desc) {
+    const h=el('h2',txt);h.id='view-title';root.append(h);
+    if(desc) root.append(el('p',desc,'hint'));
+  }
+  function studentList(root,renderOne) {
+    const list=el('div',null,'rows');
+    const filtered=kit.students.filter(matches);
+    for(const s of filtered) list.append(renderOne(s));
+    if(!filtered.length) list.append(el('p',kit.students.length?'Nenhum nome corresponde à busca.':'Esta turma está sem estudantes.','empty'));
+    root.append(list);
+  }
+  function editAttendance(s) {
+    const a=attendanceFor(s.id);
+    const initial=a?.statuses||['',''];
+    const controls=initial.map((v,i)=>{
+      const options=[['','Selecione'],['P','Presente'],['F','Falta'],['JP','Justificativa pendente']];
+      if(kit.attendance.find(x=>x.studentId===s.id)?.statuses?.[i]==='JV') options.push(['JV','Justificativa validada']);
+      const n=select(options,v); n.required=true; return n;
+    });
+    const j=area(a?.justification,1000);
+    openEditor('Chamada · '+s.name,[field('1º tempo',controls[0]),field('2º tempo',controls[1]),field('Justificativa da falta',j)],()=>{
+      const statuses=controls.map(c=>c.value);
+      assert(statuses.every(x=>Object.hasOwn(frequencies,x)),'Informe a frequência nos dois tempos.');
+      const justification=j.value.trim();
+      assert(!statuses.some(x=>x==='JP'||x==='JV') || justification,'Descreva a justificativa informada.');
+      const originalAttendance=kit.attendance.find(x=>x.studentId===s.id);
+      assert(!statuses.includes('JV')||justification===(originalAttendance?.justification||''),'Para editar a justificativa validada, marque a falta como pendente.');
+      put({kind:'attendance',studentId:s.id,statuses,justification});finish('Chamada salva no caderno.');
+    });
+  }
+  function showAttendance(root) {
+    title(root,'Chamada','Registre cada tempo de aula. Um campo sem marcação indica chamada pendente.');
+    const missing=kit.students.filter(s=>active(s)&&!attendanceFor(s.id));
+    if(missing.length && !exported)root.append(button('Marcar presenças restantes ('+missing.length+')',()=>{
+      openEditor('Completar chamada',[el('p','Marcar presença nos dois tempos para '+missing.length+' estudante(s) ainda sem chamada nesta aula? Os registros existentes serão preservados.')],()=>{
+        for(const s of missing)put({kind:'attendance',studentId:s.id,statuses:['P','P'],justification:''});
+        finish('Presenças registradas no caderno.');
+      },'Marcar presentes');
+    },'quiet'));
+    studentList(root,s=>{
+      const a=attendanceFor(s.id),label=a?'1º tempo · '+frequencies[a.statuses[0]]+'  |  2º tempo · '+frequencies[a.statuses[1]]:'Chamada pendente';
+      return card(s,label,button(a?'Editar chamada':'Fazer chamada',()=>editAttendance(s),'primary'));
+    });
+  }
+  function visibleIncidents(id) {
+    const entries=new Map(kit.incidents.filter(i=>i.studentId===id).map(i=>[i.id,incidentBody(i)]));
+    for(const op of changes.values())if(op.kind==='incident'&&op.studentId===id)entries.set(op.entryId,op);
+    return Array.from(entries.values());
+  }
+  function editIncident(s,old=null) {
+    const types=Array.from(new Set(kit.incidentKinds.concat(old?.category||[]).filter(Boolean)));
+    const category=select([['','Selecione o tipo'],...types.map(t=>[t,t])],old?.category||'');category.required=true;
+    const description=area(old?.description,1800),action=area(old?.action,1000),why=area(old?.justification,1000);
+    openEditor((old?'Editar intercorrência · ':'Registrar intercorrência · ')+s.name,[
+      field('Tipo da intercorrência',category),field('O que foi observado (opcional)',description),field('Providência pedagógica (opcional)',action),field('Justificativa do estudante (opcional)',why)
+    ],()=>{
+      assert(category.value,'Escolha um tipo de intercorrência.');
+      put({kind:'incident',studentId:s.id,entryId:old?.entryId||uid(),category:category.value,description:description.value.trim(),action:action.value.trim(),justification:why.value.trim()});
+      finish('Intercorrência salva no caderno.');
+    });
+  }
+  function showIncidents(root) {
+    title(root,'Intercorrências','Escolha o estudante para registrar ou consultar uma intercorrência desta aula.');
+    studentList(root,s=>{
+      const entries=visibleIncidents(s.id);
+      const c=card(s,entries.length?entries.length+' registro(s) nesta aula.':'',button('Registrar intercorrência',()=>editIncident(s),'primary'));
+      for(const entry of entries){
+        const sub=el('div',null,'separate');sub.append(el('strong',entry.category));
+        for(const phrase of [entry.description,entry.action&&'Providência · '+entry.action,entry.justification&&'Justificativa · '+entry.justification])if(phrase)sub.append(el('p',phrase,'meta'));
+        if(active(s)&&!exported)sub.append(button('Editar registro',()=>editIncident(s,entry),'quiet'));
+        c.append(sub);
+      }
+      return c;
+    });
+  }
+  function editGrade(s,index) {
+    const all=current('grade',s.id)?.items||normalizedItems(s.id);
+    const item=all[index]; const spec=kit.assessments[index];
+    const score=input('number',item.score),noa=input('number',item.noa);
+    for(const n of [score,noa]){n.min='0';n.max=String(spec.max);n.step='any';n.inputMode='decimal';}
+    const date=input('date',item.dateOverride);
+    const shared=spec.date?'Data da avaliação da turma · '+prettyDate(spec.date):'A turma está sem data comum para esta avaliação.';
+    const numeric=n=>{if(n.value==='')return null;const x=Number(n.value);assert(Number.isFinite(x)&&x>=0&&x<=Number(spec.max),'Informe um valor de zero a '+spec.max+'.');return x;};
+    openEditor('Nota · '+s.name,[el('p',spec.type+' · máximo '+spec.max),el('p',shared,'hint'),field('Nota',score),field('Recuperação (opcional)',noa),field('Data individual (opcional)',date),el('p','Deixe a data individual em branco para usar a data da turma. Deixe a nota em branco se ela ainda não foi lançada.','hint')],()=>{
+      const next=all.map(x=>({...x}));next[index]={score:numeric(score),noa:numeric(noa),dateOverride:date.value||''};
+      put({kind:'grade',studentId:s.id,items:next});finish('Notas salvas no caderno.');
+    });
+  }
+  function showGrades(root) {
+    title(root,'Lançamento de notas');
+    if(!kit.assessments.length){root.append(el('p','Não há avaliações disponíveis para esta aula no pacote. Configure as avaliações da turma no computador e exporte um novo pacote.','empty'));return;}
+    const spec=kit.assessments[assessment];
+    const choice=select(kit.assessments.map((a,i)=>[String(i),(i+1)+' · '+a.type+(a.specification?' · '+a.specification:'')]),String(assessment));
+    choice.addEventListener('change',()=>{assessment=Number(choice.value);render();});
+    root.append(field('Avaliação da turma',choice),el('p',[spec.unit,spec.date&&prettyDate(spec.date),'Máximo '+spec.max].filter(Boolean).join(' · '),'hint'));
+    studentList(root,s=>{
+      const item=(current('grade',s.id)?.items||normalizedItems(s.id))[assessment];
+      const parts=[item.score==null?'Sem nota':'Nota '+item.score+' de '+spec.max];
+      if(item.noa!=null)parts.push('Recuperação '+item.noa);
+      if(item.dateOverride)parts.push('Data individual '+prettyDate(item.dateOverride));
+      return card(s,parts.join(' · '),button('Editar nota',()=>editGrade(s,assessment),'primary'));
+    });
+  }
+  function labelOp(op) {
+    const s=kit.students.find(p=>p.id===op.studentId);
+    return (s?.name||'Estudante')+' · '+(op.kind==='incident'?'Intercorrência · '+op.category:captions[op.kind]);
+  }
+  async function exportReturn() {
+    try{
+    const operations=Array.from(changes.values());if(!operations.length)return;
+    const data={format:'mosaico-caderno-retorno',version:1,packageId:kit.packageId,operations};
+    cache??=await seal(data,'mosaico-retorno-seguro');
+    const objectUrl=URL.createObjectURL(new Blob([JSON.stringify(cache)],{type:'application/json'}));
+    const link=el('a');link.href=objectUrl;
+    const base=String(kit.class.name).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9_-]+/g,'-').slice(0,48)||'turma';
+    link.download='Retorno_Mosaico_'+base+'_'+kit.lesson.date+'.json';
+    document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(objectUrl),60000);
+    exported=true;finish('Retorno gerado. Transfira o arquivo para o computador e importe-o no Mosaico. Você pode baixar a mesma cópia novamente.');
+    }catch{cache=null;say('Falha ao preparar o retorno protegido. Mantenha o caderno aberto e tente de novo.',true);}
+  }
+  function showReturn(root) {
+    title(root,'Levar registros ao computador',exported?'Retorno fechado para importação. Para continuar depois de importar, leve um novo pacote da aula ao celular.':'Confira os lançamentos antes de gerar o arquivo de retorno.');
+    const list=Array.from(changes.values());
+    if(!list.length){root.append(el('p','Nenhuma alteração para exportar.','empty'));return;}
+    const cancels=list.filter(x=>x.kind==='cancel');
+    const entries=el('div',null,'rows');
+    for(const op of list) {
+      const row=el('div',null,'person');const line=el('div',null,'rowhead');line.append(el('strong',labelOp(op)));
+      if(!exported) line.append(button('Desfazer',()=>openEditor('Desfazer lançamento',[el('p',labelOp(op))],()=>{
+        changes.delete(keyOf(op));finish('Lançamento retirado do retorno.');
+      },'Desfazer'),'quiet'));
+      row.append(line);entries.append(row);
+    }
+    root.append(entries);
+    const generate=button(exported?'Baixar o retorno novamente':'Exportar retorno ('+list.length+')',()=>{
+      if(exported){exportReturn();return;}
+      const controls=[el('p','O arquivo levará '+list.length+' alteração(ões) para importar na instalação de origem. Após a exportação, este caderno ficará disponível para consulta.')];
+      let check;
+      if(cancels.length) {
+        controls.push(el('p','O computador receberá o cancelamento destes estudantes:','danger-text'));
+        const ul=el('ul');cancels.forEach(op=>ul.append(el('li',kit.students.find(s=>s.id===op.studentId)?.name||'Estudante')));controls.push(ul);
+        check=input('checkbox');controls.push(add(el('label',null,'checks'),check,el('span','Confira os nomes. Confirmo os cancelamentos listados.')));
+      }
+      openEditor('Exportar retorno',controls,()=>{assert(!check||check.checked,'Confirme os cancelamentos antes de exportar.');exportReturn();},'Gerar arquivo');
+    },'primary');
+    root.append(generate);
+  }
+  function render() {
+    if(!kit)return;
+    const root=$('content');root.replaceChildren();
+    $('welcome').hidden=true;$('work').hidden=false;
+    $('context').replaceChildren(el('strong',kit.class.name),el('span',kit.school.name),el('span',kit.teacher.name||''));
+    $('subtitle').textContent=[kit.lesson.subject,kit.lesson.title,prettyDate(kit.lesson.date)].filter(Boolean).join(' · ');
+    $('filters').hidden=view==='return';
+    for(const t of $('tabs').querySelectorAll('button')){
+      const activeView=t.dataset.view===view;t.setAttribute('aria-pressed',String(activeView));
+      t.textContent=t.dataset.view==='return'?'Retorno'+(changes.size?' ('+changes.size+')':''):({attendance:'Chamada',incidents:'Intercorrências',grades:'Notas'})[t.dataset.view];
+    }
+    if(view==='attendance')showAttendance(root);
+    else if(view==='incidents')showIncidents(root);
+    else if(view==='grades')showGrades(root);
+    else showReturn(root);
+    if(exported&&view!=='return')root.prepend(el('p','Consulta do caderno exportado. Para baixar uma nova cópia do arquivo, abra Retorno.','notice'));
+  }
+  function openKit(p, ops=[],remember=false,wasExported=false) {
+    validPackage(p);
+    assert(Array.isArray(ops)&&ops.every(o=>o?.id&&Object.hasOwn(captions,o.kind)&&p.students.some(s=>s.id===o.studentId)),'Rascunho incompleto.');
+    kit=p;changes=new Map(ops.map(o=>[keyOf(o),o]));view=wasExported?'return':'attendance';assessment=0;search='';exported=wasExported;
+    $('persist').checked=remember;
+    $('draft-info').textContent=remember?'Rascunho recuperado deste navegador.':'Sem essa opção, fechar a página descarta os lançamentos que ainda não foram exportados.';
+    const searchInput=input('search');searchInput.placeholder='Digite parte do nome';
+    searchInput.addEventListener('input',()=>{search=searchInput.value;render();});
+    $('filters').replaceChildren(field('Buscar estudante',searchInput));
+    render();
+  }
+  $('tabs').addEventListener('click',e=>{
+    const b=e.target.closest('[data-view]');if(!b)return;view=b.dataset.view;render();say();
+  });
+  $('persist').addEventListener('change',()=>{
+    if($('persist').checked)saveDraft();
+    else if(removeDraft()) $('draft-info').textContent='O rascunho será mantido somente enquanto esta página estiver aberta.';
+    else say('O navegador impediu a limpeza do armazenamento. Limpe os dados deste site nas configurações do navegador.',true);
+  });
+  $('kit').addEventListener('change',async e=>{
+    const f=e.target.files[0];if(!f)return;
+    try{assert(f.size>0&&f.size<=12*1024*1024,'Escolha um pacote JSON de até 12 MB.');if($('resume').hidden===false&&!confirm('Há um rascunho neste aparelho. Abrir outro pacote e salvar um rascunho substituirá o anterior. Continuar?'))return;
+      await unlock(JSON.parse(await f.text()));say('Pacote da turma aberto.');}
+    catch(err){say(err instanceof SyntaxError?'O arquivo selecionado não é um pacote JSON do Mosaico.':err.message,true);}
+    e.target.value='';
+  });
+  $('erase').addEventListener('click',()=>{
+    const info=changes.size&&!exported?'Há lançamentos que ainda não foram exportados. Fechar e limpar elimina o rascunho deste aparelho.':'O pacote e o rascunho serão removidos deste navegador. Arquivos guardados em Downloads podem ser apagados no gerenciador do aparelho.';
+    openEditor('Fechar e limpar caderno',[el('p',info)],()=>{
+      const removed=removeDraft();kit=null;secret=null;cache=null;$('resume').hidden=true;changes.clear();exported=false;$('welcome').hidden=false;$('work').hidden=true;
+      $('content').replaceChildren();$('filters').replaceChildren();$('context').replaceChildren();$('editor-fields').replaceChildren();
+      $('subtitle').textContent='Faça a chamada, registre intercorrências e lance notas pelo celular.';
+      say(removed?'Caderno fechado e rascunho local removido.':'Caderno fechado. O navegador impediu a limpeza do armazenamento. Limpe os dados deste site nas configurações.',!removed);
+    },'Fechar e limpar');
+  });
+  window.addEventListener('beforeunload',e=>{
+    if(!kit || !changes.size || exported)return;
+    if($('persist').checked) {
+      try { if(saved===JSON.stringify({kit,operations:Array.from(changes.values()),exported}))return; } catch {}
+    }
+    e.preventDefault();e.returnValue='';
+  });
+  try { $('resume').hidden=!localStorage.getItem(memoryKey); }catch{}
+  $('resume').onclick=async()=>{
+    try{await unlock(JSON.parse(localStorage.getItem(memoryKey)),true);say('Rascunho recuperado.');}
+    catch(e){say(e.message,true);}
+  };
+})();
+</script>
+</body>
+</html>
