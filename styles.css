@@ -60,3 +60,26 @@ dialog{width:min(620px,calc(100% - 28px));max-height:90vh;overflow:auto;border:1
 .download-message{color:#0a5761;font-weight:600;font-size:.94rem;line-height:1.5;max-width:31rem}
 .download-message:empty{display:none}
 .baixar-local[aria-busy=true]{cursor:progress}
+
+/* Arquivos da edição pública */
+.file-area{padding-block:clamp(38px,6vw,80px);background:#f2f8f8;border-bottom:1px solid var(--line)}
+.file-head{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.file-head h2{font-size:clamp(1.9rem,3.4vw,2.9rem);margin:6px 0 10px}
+.file-version{color:#086b73;font-size:.83rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.bundle{flex:none;display:grid;text-align:center;gap:6px}
+.bundle span,.file-list span,.file-help{color:var(--muted);font-size:.92rem}
+.file-list{padding:0 24px;list-style:none;margin:24px 0 14px;background:white;border-radius:16px;border:1px solid var(--line)}
+.file-list li{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0;line-height:1.4}
+.file-list li+li{border-top:1px solid var(--line)}
+.file-list span{display:block;margin-top:3px}
+.file-list a{min-width:108px;flex:none;max-width:42%}
+.file-list .button::before{content:"";width:16px;height:16px;flex:none;background:currentColor;clip-path:polygon(44% 0,56% 0,56% 52%,78% 31%,87% 40%,50% 77%,13% 40%,22% 31%,44% 52%,44% 0,0 0,0 64%,11% 64%,11% 89%,89% 89%,89% 64%,100% 64%,100% 100%,0 100%,0 0)}
+.file-area [aria-busy="true"]{cursor:progress}
+#file-status:not(:empty){margin-top:18px;padding:12px 16px;background:#e1f1ee;border-radius:8px;font-weight:600;color:#12565c}
+#file-status[data-error]{background:#fff0eb;color:#81332a}
+@media(max-width:760px){
+ .file-head{display:block}.bundle{margin-top:20px}.file-list{padding:0 14px;margin-top:16px}
+ .file-list li{gap:9px}.file-list span,.file-help{font-size:.85rem}
+ .file-list a.button{font-size:.88rem;min-width:76px;padding:9px 10px;gap:6px}
+}
+@media(max-width:430px){.file-list .button::before{display:none}.file-list li{flex-wrap:wrap}.file-list li div{flex:1;min-width:120px}}
