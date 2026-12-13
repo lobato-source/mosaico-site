@@ -32,9 +32,9 @@ if (menu && navegacao) {
   const status = document.getElementById('file-status');
   if (!status) return;
   const links = [...document.querySelectorAll('.baixar-local, [data-zip], [data-doc]')];
-  const folder = './downloads/0.7.0/';
+  const folder = './downloads/0.8.0/';
   const chunk = 1500000;
-  const indexHash = 'ef98511951b9c25217ab04f7dc250cab2ac8567cbe5b21e478d76c74d994ed77';
+  const indexHash = '1c2ff885e53870bc87d5a56b3369cf7330f902eec79d0b8c205453e15dfaefa5';
   const decode = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
   const typeOf = a => a.dataset.zip || a.dataset.doc || 'windows';
   const notes = new Map();
@@ -74,16 +74,21 @@ if (menu && navegacao) {
       throw Error('O arquivo recebido está incompleto ou mudou. Atualize esta página e tente novamente.');
     }
   }
-  async function readFile(file, progress) {
+  async function readFile(file, progress, win = null) {
+    // O ZIP do site contém uma cópia idêntica do ZIP de Windows.
+    // Aproveitar o mesmo arquivo reduz à metade o tráfego do conjunto.
+    const initial = file.prefix ? [decode(file.prefix), win] : [];
+    const total = file.bytes - (file.prefix ? win.size + initial[0].length : 0);
+    if (file.prefix) progress(initial[0].length);
     const size = file.split ? chunk : file.bytes;
-    const parts = new Array(Math.ceil(file.bytes/size));
+    const parts = new Array(Math.ceil(total/size));
     let next = 0, stopped = false;
     async function worker() {
       while (!stopped && next < parts.length) {
         const i = next++;
         const url = file.split ? folder + file.url + '.' + String(i+1).padStart(3,'0') + '.bin' : './' + file.url;
         try {
-          parts[i] = await get(url, Math.min(size, file.bytes - i*size));
+          parts[i] = await get(url, Math.min(size, total - i*size));
           progress(parts[i].byteLength);
         } catch (e) { stopped = true; throw e; }
       }
@@ -91,14 +96,14 @@ if (menu && navegacao) {
     const jobs = await Promise.allSettled(Array.from({length:Math.min(4,parts.length)},worker));
     const failure = jobs.find(job => job.status === 'rejected');
     if (failure) throw failure.reason;
-    const blob = new Blob(parts, {type:file.split ? 'application/zip' : 'application/octet-stream'});
+    const blob = new Blob([...initial,...parts], {type:file.split ? 'application/zip' : 'application/octet-stream'});
     parts.length = 0;
     await verify(blob, file);
     return blob;
   }
   async function assemble(key, label) {
     if (!window.crypto?.subtle) throw Error('Abra a página oficial pelo Chrome, Edge, Firefox ou Safari atualizado, em HTTPS.');
-    const raw = await get(folder + 'pacote-v2.json');
+    const raw = await get(folder + 'pacote.json');
     if (await digest(raw) !== indexHash) throw Error('Atualize a página para carregar a lista desta versão.');
     const {files, bundle} = JSON.parse(new TextDecoder().decode(raw));
     const all = key === 'todos';
@@ -112,15 +117,20 @@ if (menu && navegacao) {
     if (all) {
       // Cabeçalhos e diretório central preservam os seis arquivos originais.
       const blocks = [];
-      for (const file of Object.values(files)) {
-        blocks.push(decode(file.header), await readFile(file, progress));
+      let win;
+      for (const [id, file] of Object.entries(files)) {
+        if (file.prefix) progress(win.size);
+        const blob = await readFile(file, progress, win);
+        if (id === 'windows') win = blob;
+        blocks.push(decode(file.header), blob);
       }
       blocks.push(decode(bundle.directory));
       label('Conferindo…');
       zip = new Blob(blocks, {type:'application/zip'});
       await verify(zip, bundle);
     } else {
-      zip = await readFile(target, progress);
+      const win = target.prefix ? await readFile(files.windows, progress) : null;
+      zip = await readFile(target, progress, win);
     }
     return {url: URL.createObjectURL(zip), name:target.name};
   }

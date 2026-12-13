@@ -13,10 +13,21 @@ header{background:var(--dark);color:#fff;border-bottom:4px solid #91bcaa}.top{ma
 main{max-width:61rem;margin:auto;padding:clamp(13px,3vw,32px);min-height:75vh}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.85rem,4.8vw,3rem);line-height:1.1;letter-spacing:-.043em}h2{font-size:clamp(1.15rem,2.3vw,1.48rem);letter-spacing:-.025em}h3{font-size:1.04rem}.intro{margin:0 0 1.35rem}.intro p{margin:.45rem 0;color:var(--mute)}.card{background:white;border:1px solid var(--line);border-radius:1rem;padding:clamp(13px,2.1vw,22px);box-shadow:var(--shadow)}.card+.card{margin-top:1rem}.card p{margin:.42rem 0}.welcome{max-width:44rem;border-top:4px solid #e4aa64}.welcome button,.welcome .button{margin-top:.5rem}.tools,.buttons,.sectionhead,.rowhead,nav,.context{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}.sectionhead,.rowhead{justify-content:space-between}.tools{margin:.6rem 0}.context{margin:0 0 1rem;color:var(--mute);font-size:.94rem}.context strong{color:var(--ink)}.context span{overflow-wrap:anywhere}nav{overflow:auto;flex-wrap:nowrap;gap:0;background:#e4efe8;padding:4px;border-radius:.75rem;margin:.8rem 0}nav button{flex:1;white-space:nowrap;font-size:.94rem;color:var(--dark);border:0;background:transparent;padding:.52rem .36rem}nav button[aria-pressed=true]{background:white;box-shadow:0 1px 4px rgba(20,70,60,.13);font-weight:760}
 label.field{display:flex;flex-direction:column;gap:.3rem;font-weight:650;margin:.6rem 0;min-width:0}label.field select,label.field input,label.field textarea{font-weight:400}select,input[type=text],input[type=date],input[type=search],input[type=number],textarea{display:block;width:100%;min-height:44px;border:1px solid #a7bfb8;color:var(--ink);background:#fff;padding:.48rem .62rem;box-sizing:border-box}textarea{min-height:4rem;resize:vertical}.selectors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:0 .8rem}.rows{display:grid;gap:.58rem;margin:.88rem 0}.person{border:1px solid var(--line);background:#fff;border-radius:.72rem;padding:.72rem .82rem;min-width:0}.person h3,.person p{overflow-wrap:anywhere}.person small,.hint,.meta{color:var(--mute)}.hint,.meta{font-size:.9rem;font-weight:400}.meta{margin-top:.19rem}.status{color:var(--teal);font-weight:600}.cancelled{color:var(--alert);font-weight:600}.rowtools{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-top:.55rem}.empty{padding:1rem 0;color:var(--mute)}.checks{display:flex;align-items:flex-start;gap:.55rem;padding:.4rem 0;color:var(--mute);min-height:44px}.checks input{width:1.16rem;height:1.16rem;flex:none;margin-top:.14rem;accent-color:var(--teal)}.fileInput{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}.fileInput:focus-visible+.button{outline:3px solid #ae5c15;outline-offset:2px}.notice{padding:.6rem .75rem;border-radius:.58rem;border:1px solid var(--line);background:#ecf6ee;margin:.6rem 0}.notice[data-error=true]{background:#fff0e7;border-color:#e2b19a;color:var(--alert)}.notice:empty{display:none}.separate{margin-top:1.1rem;border-top:1px solid var(--line);padding-top:1rem}.review{margin:.6rem 0;padding-left:1.1rem}.review li+li{margin-top:.35rem}.danger-text{color:var(--alert)}dialog{color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:1rem;margin:auto;padding:1.1rem;box-shadow:0 14px 75px rgba(20,52,48,.25);width:min(30rem,calc(100% - 1.2rem));max-height:90dvh;overflow:auto}dialog:not([open]){display:none}dialog::backdrop{background:rgba(17,43,43,.48)}dialog .buttons{margin:.9rem 0 0;justify-content:flex-end}.muted{color:var(--mute)}[hidden]{display:none!important}.visually-hidden{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}footer{max-width:61rem;margin:auto;padding:1rem clamp(13px,3vw,32px);font-size:.85rem;color:var(--mute);border-top:1px solid var(--line)}
 @media(max-width:500px){main{padding:14px 11px}.top{padding:10px 12px}.card{padding:12px}.person{padding:.58rem .65rem}.rowtools button{flex-grow:1}.tools{align-items:stretch}.intro{margin-bottom:1rem}nav button{font-size:.87rem}.context{gap:.25rem .6rem}.buttons button{flex-grow:1}.sectionhead{align-items:flex-start}}
+
+.quick-times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:8px 0}
+.quick-times label{display:flex;align-items:center;gap:9px;min-height:60px;padding:7px 10px;background:#fff1ec;color:#94371f;border:1px solid #d3a99d;border-radius:13px;cursor:pointer;line-height:1.3}
+.quick-times label:has(:checked){background:#e3f6ef;color:#105649;border-color:#9acabd}
+.quick-times input{appearance:auto;width:23px;min-width:23px;height:23px;margin:0;accent-color:#08615e}
+.quick-times small{display:block;font-weight:500;color:inherit}
+.quick-times label span{font-weight:750;font-size:.94rem}
+.quick-times input:focus-visible{outline:3px solid #aa6200;outline-offset:3px}
+.quick-note summary{color:#195d66;cursor:pointer;padding:9px 0}
+.quick-note textarea{width:100%}
+@media(max-width:360px){.quick-times label{padding:5px;gap:5px}.quick-times label span{font-size:.85rem}}
 </style>
 </head>
 <body>
-<header><div class="top"><span class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Mosaico</span><small>Uso offline · Docência</small></div></header>
+<header><div class="top"><span class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Mosaico</span><small>Offline</small><button type="button" id="leave-kit" hidden><span aria-hidden="true">⇥</span> Sair</button></div></header>
 <main>
 <div class="intro"><h1>Caderno de aula</h1><p id="subtitle">Faça a chamada, registre intercorrências e lance notas pelo celular.</p></div>
 <p id="message" class="notice" role="status" aria-live="polite"></p>
@@ -234,37 +245,58 @@ label.field{display:flex;flex-direction:column;gap:.3rem;font-weight:650;margin:
     if(!filtered.length) list.append(el('p',kit.students.length?'Nenhum nome corresponde à busca.':'Esta turma está sem estudantes.','empty'));
     root.append(list);
   }
-  function editAttendance(s) {
-    const a=attendanceFor(s.id);
-    const initial=a?.statuses||['',''];
-    const controls=initial.map((v,i)=>{
-      const options=[['','Selecione'],['P','Presente'],['F','Falta'],['JP','Justificativa pendente']];
-      if(kit.attendance.find(x=>x.studentId===s.id)?.statuses?.[i]==='JV') options.push(['JV','Justificativa validada']);
-      const n=select(options,v); n.required=true; return n;
-    });
-    const j=area(a?.justification,1000);
-    openEditor('Chamada · '+s.name,[field('1º tempo',controls[0]),field('2º tempo',controls[1]),field('Justificativa da falta',j)],()=>{
-      const statuses=controls.map(c=>c.value);
-      assert(statuses.every(x=>Object.hasOwn(frequencies,x)),'Informe a frequência nos dois tempos.');
-      const justification=j.value.trim();
-      assert(!statuses.some(x=>x==='JP'||x==='JV') || justification,'Descreva a justificativa informada.');
-      const originalAttendance=kit.attendance.find(x=>x.studentId===s.id);
-      assert(!statuses.includes('JV')||justification===(originalAttendance?.justification||''),'Para editar a justificativa validada, marque a falta como pendente.');
-      put({kind:'attendance',studentId:s.id,statuses,justification});finish('Chamada salva no caderno.');
-    });
-  }
   function showAttendance(root) {
-    title(root,'Chamada','Registre cada tempo de aula. Um campo sem marcação indica chamada pendente.');
+    title(root,'Chamada','Marcado = presente. Desmarque uma caixa para lançar falta. Ao tocar em um tempo, o outro fica como está. Confira as presenças sugeridas antes do retorno.');
     const missing=kit.students.filter(s=>active(s)&&!attendanceFor(s.id));
-    if(missing.length && !exported)root.append(button('Marcar presenças restantes ('+missing.length+')',()=>{
-      openEditor('Completar chamada',[el('p','Marcar presença nos dois tempos para '+missing.length+' estudante(s) ainda sem chamada nesta aula? Os registros existentes serão preservados.')],()=>{
-        for(const s of missing)put({kind:'attendance',studentId:s.id,statuses:['P','P'],justification:''});
-        finish('Presenças registradas no caderno.');
-      },'Marcar presentes');
-    },'quiet'));
+    const batch=button('',()=>{
+      for (const s of kit.students) if(active(s)&&!attendanceFor(s.id))
+        put({kind:'attendance',studentId:s.id,statuses:['P','P'],justification:''});
+      finish('Presenças restantes confirmadas. Você pode ajustar cada tempo abaixo.');
+    },'quiet');
+    function updateCount(){
+      const n=kit.students.filter(s=>active(s)&&!attendanceFor(s.id)).length;
+      batch.hidden=!n||exported;
+      batch.textContent='Confirmar presenças restantes da turma ('+n+')';
+      $('tabs').querySelector('[data-view="return"]').textContent='Retorno'+(changes.size?' ('+changes.size+')':'');
+    }
+    if (missing.length&&!exported) root.append(batch);
+    updateCount();
     studentList(root,s=>{
-      const a=attendanceFor(s.id),label=a?'1º tempo · '+frequencies[a.statuses[0]]+'  |  2º tempo · '+frequencies[a.statuses[1]]:'Chamada pendente';
-      return card(s,label,button(a?'Editar chamada':'Fazer chamada',()=>editAttendance(s),'primary'));
+      const a=attendanceFor(s.id);
+      if(!active(s)||exported) return card(s,a?a.statuses.map(t=>frequencies[t]).join(' · '):'Sem chamada',null);
+      const row=card(s,null,null);
+      const before=kit.attendance.find(x=>x.studentId===s.id);
+      const grid=el('div',null,'quick-times'), summary=el('p',a?'Chamada registrada':'Presenças sugeridas · confirmar','meta');
+      const details=el('details',null,'quick-note'), note=area(a?.justification||'',1000);
+      const heading=el('summary');
+      add(details,heading,field('Justificativa opcional',note));
+      function paint(){
+        const either=checks.some(c=>!c.checked);
+        details.hidden=!either;
+        const record=attendanceFor(s.id);
+        heading.textContent=record?.statuses.includes('JV')?'Justificativa validada':record?.statuses.includes('JP')?'Justificativa pendente':'Justificar falta';
+        for (const c of checks) c.nextElementSibling.lastChild.textContent=c.checked?'Presente':'Falta';
+      }
+      function write(){
+        const justification=checks.every(c=>c.checked)?'':note.value.trim();
+        const statuses=checks.map((c,i)=>c.checked?'P':!justification?'F':
+          before?.statuses[i]==='JV'&&justification===before.justification?'JV':before?.statuses[i]==='F'&&justification===before.justification?'F':'JP');
+        put({kind:'attendance',studentId:s.id,statuses,justification});
+        summary.textContent='Chamada registrada';paint();updateCount();saveDraft();
+      }
+      const checks=[0,1].map(i=>{
+        const c=input('checkbox'), period=(i+1)+'º tempo';
+        c.checked=!a||a.statuses[i]==='P';
+        c.setAttribute('aria-label','Presença no '+period+' de '+s.name);
+        c.addEventListener('change',write);
+        grid.append(add(el('label'),c,add(el('span'),el('small',period),document.createTextNode(''))));
+        return c;
+      });
+      note.addEventListener('input',write);
+      const tools=row.querySelector('.rowtools');
+      for(const n of [grid,summary,details])row.insertBefore(n,tools);
+      paint();
+      return row;
     });
   }
   function visibleIncidents(id) {
@@ -333,6 +365,8 @@ label.field{display:flex;flex-direction:column;gap:.3rem;font-weight:650;margin:
   async function exportReturn() {
     try{
     const operations=Array.from(changes.values());if(!operations.length)return;
+    const pendingNames=kit.students.filter(s=>active(s)&&!attendanceFor(s.id)).length;
+    if (!exported && pendingNames && operations.some(x=>x.kind==='attendance')&&!confirm('Ainda há '+pendingNames+' estudante(s) sem chamada confirmada. Exportar mesmo assim?'))return;
     const data={format:'mosaico-caderno-retorno',version:1,packageId:kit.packageId,operations};
     cache??=await seal(data,'mosaico-retorno-seguro');
     const objectUrl=URL.createObjectURL(new Blob([JSON.stringify(cache)],{type:'application/json'}));
@@ -373,7 +407,7 @@ label.field{display:flex;flex-direction:column;gap:.3rem;font-weight:650;margin:
   function render() {
     if(!kit)return;
     const root=$('content');root.replaceChildren();
-    $('welcome').hidden=true;$('work').hidden=false;
+    $('welcome').hidden=true;$('work').hidden=false;$('leave-kit').hidden=false;
     $('context').replaceChildren(el('strong',kit.class.name),el('span',kit.school.name),el('span',kit.teacher.name||''));
     $('subtitle').textContent=[kit.lesson.subject,kit.lesson.title,prettyDate(kit.lesson.date)].filter(Boolean).join(' · ');
     $('filters').hidden=view==='return';
@@ -413,10 +447,11 @@ label.field{display:flex;flex-direction:column;gap:.3rem;font-weight:650;margin:
     catch(err){say(err instanceof SyntaxError?'O arquivo selecionado não é um pacote JSON do Mosaico.':err.message,true);}
     e.target.value='';
   });
+  $('leave-kit').onclick=()=>$('erase').click();
   $('erase').addEventListener('click',()=>{
     const info=changes.size&&!exported?'Há lançamentos que ainda não foram exportados. Fechar e limpar elimina o rascunho deste aparelho.':'O pacote e o rascunho serão removidos deste navegador. Arquivos guardados em Downloads podem ser apagados no gerenciador do aparelho.';
     openEditor('Fechar e limpar caderno',[el('p',info)],()=>{
-      const removed=removeDraft();kit=null;secret=null;cache=null;$('resume').hidden=true;changes.clear();exported=false;$('welcome').hidden=false;$('work').hidden=true;
+      const removed=removeDraft();kit=null;secret=null;cache=null;$('resume').hidden=true;$('leave-kit').hidden=true;changes.clear();exported=false;$('welcome').hidden=false;$('work').hidden=true;
       $('content').replaceChildren();$('filters').replaceChildren();$('context').replaceChildren();$('editor-fields').replaceChildren();
       $('subtitle').textContent='Faça a chamada, registre intercorrências e lance notas pelo celular.';
       say(removed?'Caderno fechado e rascunho local removido.':'Caderno fechado. O navegador impediu a limpeza do armazenamento. Limpe os dados deste site nas configurações.',!removed);

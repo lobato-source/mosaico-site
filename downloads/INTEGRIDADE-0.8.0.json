@@ -1,0 +1,35 @@
+{
+  "versao": "0.8.0",
+  "commit": "b0d81fd2c506665b3fb7d98e3e29dbc011246aae",
+  "arquivos": {
+    "Mosaico_Local_0.8.0_Windows_x64.zip": {
+      "bytes": 38440133,
+      "sha256": "3f7df44831cbca518896eb0316912f5f1723086d2cd52aa3a129e8868233c38e"
+    },
+    "Mosaico_Site_Publico_0.8.0.zip": {
+      "bytes": 41263489,
+      "sha256": "75d9afdc5fddf8eb1f79aa626980279d52a3d16bb5a0f3c9d69fcbc1014de9bf"
+    },
+    "Caderno_Mosaico_0.8.0.html": {
+      "bytes": 36735,
+      "sha256": "da366207419a5281786766e773d32188b0a5d47811cf5e8afbe4876130c0a063"
+    },
+    "Guia_Mosaico_Local_0.8.0.html": {
+      "bytes": 728215,
+      "sha256": "579f4e31a2f1372d502cf96bbd1acf58bfc05261873ce8a8a078ac871296f46e"
+    },
+    "Guia_Publicacao_Mosaico_0.8.0.md": {
+      "bytes": 4660,
+      "sha256": "c504c132c1baf1937623d1ae1ad39795d86f915c7caf049201c1f6290c73dd9e"
+    },
+    "Continuidade_Mosaico_0.8.0.md": {
+      "bytes": 6039,
+      "sha256": "3d5047cc1c1dbe8ff8222e0355425cfbf09acb6834f2cbb41651722b7618e54f"
+    }
+  },
+  "pacote": {
+    "bytes": 80480111,
+    "sha256": "2aa223015397f7fff4a7c57a5c4a809c1fa4b7490549907346384322225280a3",
+    "nome": "Mosaico_0.8.0_6_arquivos.zip"
+  }
+}
